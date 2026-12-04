@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type, Schema } from '@google/genai';
+import { createGenAIClient } from './genaiClient';
 import { z } from 'zod';
 import { AdrIndexEntry } from './adrLoader';
 import { DEFAULT_GEMINI_MODEL } from './geminiModel';
@@ -16,7 +17,8 @@ export class AdrRouter {
 
   // LlmJudgeと同じデフォルトモデル・同じconstructor injectionパターンに揃える
   constructor(apiKey: string, model: string = DEFAULT_GEMINI_MODEL) {
-    this.ai = new GoogleGenAI({ apiKey });
+    // ADR 014: Gemini Developer API に固定したクライアントを使う
+    this.ai = createGenAIClient(apiKey);
     this.model = model;
   }
 

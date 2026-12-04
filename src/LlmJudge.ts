@@ -1,4 +1,5 @@
 import { GoogleGenAI, Type, Schema } from '@google/genai';
+import { createGenAIClient } from './utils/genaiClient';
 import { z } from 'zod';
 import * as crypto from 'crypto';
 import { DEFAULT_GEMINI_MODEL } from './utils/geminiModel';
@@ -20,8 +21,8 @@ export class LlmJudge {
   private model: string;
 
   constructor(apiKey: string, model: string = DEFAULT_GEMINI_MODEL) {
-    // 新しいSDKの初期化
-    this.ai = new GoogleGenAI({ apiKey });
+    // ADR 014: Gemini Developer API に固定したクライアントを使う
+    this.ai = createGenAIClient(apiKey);
     this.model = model;
   }
 
